@@ -1,0 +1,26 @@
+# {{ titulo }}
+_{{ rango }}_
+
+{{ introduccion }}
+{% for seccion in secciones %}
+
+## {{ seccion.emoji }} {{ seccion.nombre }}
+{% for a in seccion.articulos %}
+
+### [{{ a.titulo_es }}]({{ a.enlace }})
+_{{ a.revista }}{% if a.fecha %} · {{ a.fecha.strftime('%d/%m/%Y') }}{% endif %}_
+
+{% if a.resumen_es %}
+{{ a.resumen_es }}
+
+{% endif %}
+{% if a.por_que_importa %}
+> **Por qué importa:** {{ a.por_que_importa }}
+
+{% endif %}
+{% endfor %}
+{% endfor %}
+
+---
+Fuentes: {{ fuentes | join(', ') }}.
+Resúmenes generados automáticamente; consulta siempre el artículo original.

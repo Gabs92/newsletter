@@ -1,0 +1,65 @@
+# Configuración del newsletter semanal
+# Edita este archivo para cambiar temas, fuentes y preferencias.
+
+titulo: "Radar Científico Semanal"
+descripcion: "Lo más relevante de la semana en tecnología, ciencia y agricultura, según las revistas científicas."
+idioma: "español"
+
+# Días hacia atrás que se consideran "la semana"
+dias: 7
+
+# Artículos que aparecerán por tema
+articulos_por_tema: 4
+
+# Modelo de Claude usado para elegir y resumir los artículos
+modelo: "claude-opus-5-5"
+
+# Tus intereses: Claude los usa para decidir qué es relevante para ti.
+intereses: >
+  Avances con impacto práctico, descubrimientos que cambian lo que sabíamos,
+  y tecnologías que podrían llegar a la vida real en pocos años. Me interesa
+  especialmente la intersección entre tecnología y agricultura (agtech,
+  agricultura de precisión, mejoramiento genético de cultivos, suelos,
+  cambio climático y seguridad alimentaria).
+
+temas:
+  - nombre: "Tecnología"
+    emoji: "💻"
+    palabras_clave: [inteligencia artificial, machine learning, AI, robot, quantum, cuántic, chip, semiconductor, battery, batería, software, computing]
+    feeds:
+      - nombre: "Nature Machine Intelligence"
+        url: "https://www.nature.com/natmachintell.rss"
+      - nombre: "Nature Electronics"
+        url: "https://www.nature.com/natelectron.rss"
+      - nombre: "Science Robotics"
+        url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics"
+      - nombre: "arXiv cs.AI"
+        url: "https://rss.arxiv.org/rss/cs.AI"
+        max_items: 40   # arXiv publica cientos: limitamos
+
+  - nombre: "Ciencia"
+    emoji: "🔬"
+    palabras_clave: [discovery, descubrimiento, gene, genoma, climate, clima, cell, célula, universe, physics, física, evolution]
+    feeds:
+      - nombre: "Nature"
+        url: "https://www.nature.com/nature.rss"
+      - nombre: "Science"
+        url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science"
+      - nombre: "PNAS"
+        url: "https://www.pnas.org/action/showFeed?type=etoc&feed=rss&jc=pnas"
+      - nombre: "Cell"
+        url: "https://www.cell.com/cell/current.rss"
+
+  - nombre: "Agricultura"
+    emoji: "🌱"
+    palabras_clave: [crop, cultivo, soil, suelo, yield, rendimiento, plant, planta, agricultur, farm, wheat, rice, maize, drought, sequía, fertiliz, food]
+    feeds:
+      - nombre: "Nature Food"
+        url: "https://www.nature.com/natfood.rss"
+      - nombre: "Nature Plants"
+        url: "https://www.nature.com/nplants.rss"
+      - nombre: "Frontiers in Plant Science"
+        url: "https://www.frontiersin.org/journals/plant-science/rss"
+        max_items: 40
+      - nombre: "ScienceDaily · Agricultura y alimentación"
+        url: "https://www.sciencedaily.com/rss/plants_animals/agriculture_and_food.xml"
